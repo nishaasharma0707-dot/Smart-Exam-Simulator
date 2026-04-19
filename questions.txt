@@ -1,0 +1,14 @@
+Which keyword is used to inherit a class in Java?|this|super|extends|implements|3
+Which method starts a thread in Java?|run()|start()|execute()|init()|2
+Which of these is not a Java keyword?|class|public|include|static|3
+Which package is automatically imported in Java?|java.util|java.lang|java.io|java.awt|2
+Which symbol is used to inherit an interface?|extends|implements|inherits|instanceof|1
+Which method is the entry point of a Java program?|start()|run()|main()|init()|3
+Which exception occurs when dividing by zero in integer arithmetic?|IOException|ArithmeticException|NullPointerException|ClassNotFoundException|2
+Which collection stores unique elements only?|ArrayList|HashSet|Vector|LinkedList|2
+Which keyword prevents inheritance?|final|static|const|private|1
+Which layout arranges components from left to right?|GridLayout|BorderLayout|FlowLayout|CardLayout|3
+Which method is used to create a thread by implementing Runnable?|start()|run()|main()|stop()|2
+Which class is used for reading text files?|FileReader|Scanner|BufferedReader|All of these|4
+Which keyword refers to current object?|super|this|self|current|2
+Which keyword is used for exception handling block?|catch|try|throw|All of these|4
