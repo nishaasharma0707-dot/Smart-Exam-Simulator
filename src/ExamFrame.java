@@ -12,16 +12,15 @@ public class ExamFrame extends JFrame implements ActionListener {
     private ButtonGroup group;
     private JButton nextButton, submitButton;
     private String studentName;
+    private String category;
 
     private TimerThread timerThread;
 
-    public ExamFrame() {
+    public ExamFrame(String studentname, String category) {
+        this.studentName = studentname;
+        this.category = category;
         quizManager = new QuizManager();
-        studentName = JOptionPane.showInputDialog(this, "Enter your name:");
 
-if (studentName == null || studentName.trim().isEmpty()) {
-    studentName = "Guest";
-}
 
         try {
             quizManager.loadQuestionsFromFile("questions.txt");
@@ -168,12 +167,12 @@ if (studentName == null || studentName.trim().isEmpty()) {
 
     System.exit(0);
 }
-
 private void saveResultToFile(int correct, int total, int wrong, double percentage) {
     try {
         java.io.FileWriter fw = new java.io.FileWriter("results.txt", true);
 
         fw.write("Student Name: " + studentName + "\n");
+        fw.write("Category: " + category + "\n");
         fw.write("Score: " + correct + "/" + total + "\n");
         fw.write("Wrong Answers: " + wrong + "\n");
         fw.write(String.format("Percentage: %.2f%%\n", percentage));

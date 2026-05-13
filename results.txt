@@ -3,3 +3,9 @@ Score: 1/14
 Wrong Answers: 13
 Percentage: 7.14%
 -----------------------------
+Student Name: nisha
+Category: Java
+Score: 2/14
+Wrong Answers: 12
+Percentage: 14.29%
+-----------------------------
