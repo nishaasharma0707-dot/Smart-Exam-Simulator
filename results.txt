@@ -1,0 +1,5 @@
+Student Name: nisha
+Score: 1/14
+Wrong Answers: 13
+Percentage: 7.14%
+-----------------------------

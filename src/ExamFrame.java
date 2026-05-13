@@ -11,11 +11,17 @@ public class ExamFrame extends JFrame implements ActionListener {
     private JRadioButton option1, option2, option3, option4;
     private ButtonGroup group;
     private JButton nextButton, submitButton;
+    private String studentName;
 
     private TimerThread timerThread;
 
     public ExamFrame() {
         quizManager = new QuizManager();
+        studentName = JOptionPane.showInputDialog(this, "Enter your name:");
+
+if (studentName == null || studentName.trim().isEmpty()) {
+    studentName = "Guest";
+}
 
         try {
             quizManager.loadQuestionsFromFile("questions.txt");
@@ -146,10 +152,13 @@ public class ExamFrame extends JFrame implements ActionListener {
 
     int correct = quizManager.getScore();
     int total = quizManager.getTotalQuestions();
-    int wrong = quizManager.getWrongAnswers();
-    double percentage = quizManager.getPercentage();
+    int wrong = total - correct;
+    double percentage = (correct * 100.0) / total;
 
-    String message = "Quiz Submitted!\n\n"
+    saveResultToFile(correct, total, wrong, percentage);
+
+    String message = "===== RESULT =====\n\n"
+            + "Student Name: " + studentName + "\n"
             + "Total Questions: " + total + "\n"
             + "Correct Answers: " + correct + "\n"
             + "Wrong Answers: " + wrong + "\n"
@@ -158,6 +167,22 @@ public class ExamFrame extends JFrame implements ActionListener {
     JOptionPane.showMessageDialog(this, message, "Result", JOptionPane.INFORMATION_MESSAGE);
 
     System.exit(0);
+}
+
+private void saveResultToFile(int correct, int total, int wrong, double percentage) {
+    try {
+        java.io.FileWriter fw = new java.io.FileWriter("results.txt", true);
+
+        fw.write("Student Name: " + studentName + "\n");
+        fw.write("Score: " + correct + "/" + total + "\n");
+        fw.write("Wrong Answers: " + wrong + "\n");
+        fw.write(String.format("Percentage: %.2f%%\n", percentage));
+        fw.write("-----------------------------\n");
+
+        fw.close();
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(this, "Result could not be saved.");
+    }
 }
 
 }
